@@ -16,9 +16,9 @@ public class AutorInfo {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	private String name;
-	private Integer anoNasc;
-	private Integer anoFale;
+	private String nome;
+	private Integer anoNascimento;
+	private Integer anoFalecimento;
 	
 	@ManyToMany(mappedBy = "autores")
 	private List<Livro> livros;
@@ -27,19 +27,19 @@ public class AutorInfo {
 		this.livros = new ArrayList<>();
 	};
 
-	public AutorInfo(Long id, String name, Integer anoNasc, Integer anoFale, Livro livro) {
+	public AutorInfo(Long id, String nome, Integer anoNascimento, Integer anoFalecimento, Livro livro) {
 		this.id = id;
-		this.name = name;
-		this.anoNasc = anoNasc;
-		this.anoFale = anoFale;
+		this.nome = nome;
+		this.anoNascimento = anoNascimento;
+		this.anoFalecimento = anoFalecimento;
 		this.livros = new ArrayList<>();
 	}
 
-	public AutorInfo(String name, Integer anoNasc, Integer anoFale, Livro livro) {
+	public AutorInfo(String nome, Integer anoNascimento, Integer anoFalecimento, Livro livro) {
 		super();
-		this.name = name;
-		this.anoNasc = anoNasc;
-		this.anoFale = anoFale;
+		this.nome = nome;
+		this.anoNascimento = anoNascimento;
+		this.anoFalecimento = anoFalecimento;
 		this.livros = new ArrayList<>();
 		if(livro != null) {
 			this.livros.add(livro);
@@ -54,28 +54,28 @@ public class AutorInfo {
 		this.id = id;
 	}
 
-	public String getName() {
-		return name;
+	public String getNome() {
+		return nome;
 	}
 
-	public void setName(String name) {
-		this.name = name;
+	public void setName(String nome) {
+		this.nome = nome;
 	}
 
-	public Integer getAnoNasc() {
-		return anoNasc;
+	public Integer getAnoNascimento() {
+		return anoNascimento;
 	}
 
-	public void setAnoNasc(Integer anoNasc) {
-		this.anoNasc = anoNasc;
+	public void setAnoNascimento(Integer anoNascimento) {
+		this.anoNascimento = anoNascimento;
 	}
 
-	public Integer getAnoFale() {
-		return anoFale;
+	public Integer getAnoFalecimento() {
+		return anoFalecimento;
 	}
 
-	public void setAnoFale(Integer anoFale) {
-		this.anoFale = anoFale;
+	public void setAnoFalecimento(Integer anoFalecimento) {
+		this.anoFalecimento = anoFalecimento;
 	}
 
 	public List<Livro> getLivros() {
@@ -88,7 +88,7 @@ public class AutorInfo {
 
 	@Override
 	public String toString() {
-		return "\nNome:" + name + "\nAno Nascimento:" + anoNasc + "\nAno Falecimento:" + anoFale;
+		return "\nNome:" + nome + "\nAno Nascimento:" + anoNascimento + "\nAno Falecimento:" + anoFalecimento;
 	}
 	
 	

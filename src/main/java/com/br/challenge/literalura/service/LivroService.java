@@ -57,7 +57,7 @@ public class LivroService {
 	public void listarLivros() {
 		List<Livro> livros = repository.findAll();
 		if(livros.isEmpty()) {
-			System.out.println("Nenhum livro registrado ainda!");
+			System.out.println("Nenhum livro registrado!");
 		}else {
 			System.out.println("\n============ LIVROS REGISTRADOS ============");
 			livros.forEach(l -> {
@@ -73,9 +73,9 @@ public class LivroService {
 		List<AutorInfo> autores = repository.getAutorInfo();
 		System.out.println("\n============ AUTORES REGISTRADOS ============");
 		autores.stream()
-		.sorted(Comparator.comparing(AutorInfo::getName))
+		.sorted(Comparator.comparing(AutorInfo::getNome))
 		.forEach(a -> System.out.printf("\nAutor: %s \nAno Nascimento: %s \nAno Falecimento: %s \n__________\n", 
-				a.getName(), a.getAnoNasc(), a.getAnoFale()));		
+				a.getNome(), a.getAnoNascimento(), a.getAnoFalecimento()));
 	}
 
 
@@ -87,9 +87,9 @@ public class LivroService {
 		}else {
 			System.out.println("\n============ AUTORES VIVOS EM " + ano + " ============");
 			autoresVivos.stream()
-			.sorted(Comparator.comparing(AutorInfo::getName))
+			.sorted(Comparator.comparing(AutorInfo::getNome))
 			.forEach(a -> System.out.printf("\nAutor: %s \nAno Nascimento: %s \nAno Falecimento: %s \n__________\n", 
-					a.getName(), a.getAnoNasc(), a.getAnoFale() == null ? "Ainda vivo" : a.getAnoFale()));
+					a.getNome(), a.getAnoNascimento(), a.getAnoFalecimento() == null ? "Ainda vivo" : a.getAnoFalecimento()));
 		}
 		
 	}

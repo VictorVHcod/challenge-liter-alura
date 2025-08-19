@@ -13,18 +13,18 @@ import com.br.challenge.literalura.service.LivroService;
 @Component
 public class Main {
 	private Scanner scan = new Scanner(System.in);
-	private final LivroService livroService;
+	private final LivroService serviceLivro;
 	
 	@Autowired
-	public Main(LivroService livroService) {
-		this.livroService = livroService;
+	public Main(LivroService serviceLivro) {
+		this.serviceLivro = serviceLivro;
 	}
 	
 	public void showMenu() {
 		var opcao = -1;
 		do {
 			var menu = """
-                    1 - Buscar livro por título
+                    1 - Buscar livro pelo título
                     2 - Listar livros registrados
                     3 - Listar autores registrados
                     4 - Listar autores vivos em um determinado ano
@@ -41,21 +41,21 @@ public class Main {
 			case 1: {
 				System.out.println("Digite o título do livro: ");
 				String titulo = scan.nextLine();
-				livroService.obterLivroPorTitulo(titulo);
+				serviceLivro.obterLivroPorTitulo(titulo);
 				break;
 			}
 			case 2:{
-				livroService.listarLivros();
+				serviceLivro.listarLivros();
 				break;
 			}
 			case 3: {
-				livroService.listarLivrosPorAutor();
+				serviceLivro.listarLivrosPorAutor();
 				break;
 			}
 			case 4: {
 				System.out.println("Digite um ano para listar os autores vivos a partir dele");
 				int ano = scan.nextInt();
-				livroService.listarAutoresVivosEmAno(ano);
+				serviceLivro.listarAutoresVivosEmAno(ano);
 				break;
 			}
 			case 5: {
@@ -69,7 +69,7 @@ public class Main {
 							.collect(Collectors.joining("\n")));
 				System.out.println(languages);
 				languages = scan.nextLine();
-				livroService.obterLivroPorIdioma(languages);
+				serviceLivro.obterLivroPorIdioma(languages);
 				break;
 			}	
 			case 0:{
